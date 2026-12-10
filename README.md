@@ -23,6 +23,7 @@ Contributions/corrections welcome — this is a living document. See [CONTRIBUTI
 - [Memory & Long-Term Context](#memory--long-term-context)
 - [Local LLM Inference & Serving](#local-llm-inference--serving)
 - [Open / Roleplay-Tuned Language Models](#open--roleplay-tuned-language-models)
+- [Abliteration & Refusal Reduction](#abliteration--refusal-reduction)
 - [Voice: Text-to-Speech](#voice-text-to-speech)
 - [Voice: Speech-to-Text & Turn-Taking](#voice-speech-to-text--turn-taking)
 - [Embodiment: Avatars, VTubing & Motion](#embodiment-avatars-vtubing--motion)
@@ -147,11 +148,26 @@ Base models with strong open weights, plus the community fine-tunes that specifi
 
 - **Base model families actively used as companion foundations (as of late 2026):** [Qwen 3.x](https://huggingface.co/Qwen) (Alibaba), [Gemma 4](https://huggingface.co/google) (Google), [DeepSeek V4](https://huggingface.co/deepseek-ai), [Mistral Small 4 / Large 4](https://huggingface.co/mistralai), and [Llama 4](https://huggingface.co/meta-llama) (Meta). Pick based on your VRAM budget and licensing needs — and check the license per model, not per family: e.g. Gemma 4 and Qwen3.8-27B are Apache-2.0 and DeepSeek V4.1 is MIT, while Llama 4 and Mistral Large 4 ship under their own custom licenses.
 - **Active roleplay/creative-writing fine-tuners:** **[TheDrummer](https://huggingface.co/TheDrummer)** — the most prolific current RP fine-tuner (Behemoth, Artemis, Orion, etc., on recent bases); **[Gryphe](https://huggingface.co/Gryphe)** — the MythoMax author, now publishing Pantheon and StyleTune fine-tunes of Gemma 4 and Qwen. Earlier-generation but still widely referenced: **[Sao10K](https://huggingface.co/Sao10K)** (Euryale, Fimbulvetr) and **[anthracite-org](https://huggingface.co/anthracite-org)** (Magnum).
-- **Uncensored ("abliterated") bases:** **[Heretic](https://github.com/p-e-w/heretic)** ★47k — fully automatic refusal removal: it finds and ablates the model's refusal direction, tuning the ablation to cut refusals while staying as close as possible to the original model, so a base can play characters without breaking into safety boilerplate. Many uncensored companion bases on Hugging Face are "heretic" builds of recent Qwen/Gemma releases. The tool itself is AGPL-3.0; the models it produces keep their base model's license. **[huihui-ai](https://huggingface.co/huihui-ai)** publishes abliterated versions of most major releases.
 - **[NousResearch Hermes](https://huggingface.co/NousResearch)** line — strong general instruction-following fine-tunes frequently reused as a roleplay base.
 - **Quantized (GGUF) builds** of almost all of the above are published by **[bartowski](https://huggingface.co/bartowski)** and **[mradermacher](https://huggingface.co/mradermacher)** — usually the fastest way to run a new release in llama.cpp/Ollama/LM Studio.
 - **Historical favorites** you'll still see in older guides: [MythoMax-L2-13B](https://huggingface.co/Gryphe/MythoMax-L2-13b), [Fimbulvetr-11B-v2](https://huggingface.co/Sao10K/Fimbulvetr-11B-v2), [Psyfighter2 (GGUF)](https://huggingface.co/KoboldAI/LLaMA2-13B-Psyfighter2-GGUF), [Chronos-Hermes-13B](https://huggingface.co/Austism/chronos-hermes-13b-v2) — 2023–24-era Llama-2/Solar fine-tunes, now outclassed by the families above.
 - For what's good *this month*, check the current roleplay-model megathread on [r/LocalLLaMA](https://reddit.com/r/LocalLLaMA) or [r/SillyTavernAI](https://reddit.com/r/SillyTavernAI).
+
+<sub>[↑ back to top](#table-of-contents)</sub>
+
+---
+
+## Abliteration & Refusal Reduction
+
+Abliteration modifies an existing model to reduce learned refusal behavior. Model cards sometimes describe the resulting checkpoints as “uncensored.”
+
+- **[Heretic](https://github.com/Vinay-Umrethe/heretic)** ★953 — AGPL-3.0 tool that automates refusal reduction while measuring how far the modified model's outputs drift from the original. This is the community-maintained fork led by Vinay Umrethe. Creator Philipp Emanuel Weidmann [archived the original repository](https://github.com/p-e-w/heretic/issues/601) on November 28, 2026. The [original repository](https://github.com/p-e-w/heretic) ★47k remains available as a read-only archive.
+- **[OBLITERATUS](https://github.com/elder-plinius/OBLITERATUS)** ★10k — Toolkit with a web UI and benchmarks for comparing refusal-reduction methods across models. Its benchmarks report refusal rates and measures of output quality and drift.
+- **[remove-refusals-with-transformers](https://github.com/Sumandora/remove-refusals-with-transformers)** ★2.5k — Sumandora's implementation using Hugging Face Transformers, referenced in model cards from huihui-ai.
+- **[abliterator](https://github.com/FailSpy/abliterator)** ★856 — Early Python library for experimenting with feature ablation on models supported by TransformerLens. The repository's last update was in June 2024.
+- **[Abliterix](https://github.com/wuwangzhang1216/abliterix)** ★336 — Heretic-derived toolkit that adds LoRA-based steering and edits targeting individual mixture-of-experts components.
+- **[Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717)** — Arditi et al.'s foundational NeurIPS 2024 paper and [reference implementation](https://github.com/andyrdt/refusal_direction) ★503. The later study [There Is More to Refusal in Large Language Models than a Single Direction](https://arxiv.org/abs/2602.02132) examines the limits of that finding.
+- **[huihui-ai](https://huggingface.co/huihui-ai/collections)** — Publishes abliterated checkpoints across several model families, including many GGUF builds.
 
 <sub>[↑ back to top](#table-of-contents)</sub>
 
