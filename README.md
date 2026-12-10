@@ -4,13 +4,13 @@
 
 This list focuses on **open source** and **freely available** projects, papers, and guides for building agentic AI companions — local-first chatbots-with-a-body that remember you, look like something, sound like something, and (increasingly) act on their own initiative. It deliberately avoids listing closed, proprietary companion apps (Character.AI, Replika, Kindroid, etc.) except where they've published genuinely useful research, specs, or educational material. See [Adjacent Reading](#adjacent-reading-not-strictly-open-source) for the few exceptions.
 
-Within each section, entries are roughly ordered by **importance/maturity** (GitHub stars, ecosystem centrality, how load-bearing the project is), not alphabetically — the thing you should look at first is at the top. ★ counts are GitHub stars as of **November 2026** and drift quickly; treat them as a rough signal of scale, not a ranking.
+Within each section, entries are roughly ordered by **importance/maturity** (GitHub stars, ecosystem centrality, and how widely other tools depend on the project). ★ counts are GitHub snapshots, mostly from November 2026, and give a rough sense of community size.
 
 **Disclosure of bias:** I am the author of [**YuriOS**](#yurios--my-project) and the accompanying book [**The Agentic Waifu Codex**](#yurios--my-project), which are included below in their own clearly-marked section. I've tried to be honest about where they sit relative to the rest of the field rather than overselling them — judge for yourself.
 
 Contributions/corrections welcome — this is a living document. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-*Last reviewed: November 2026.*
+*Last reviewed in December 2026.*
 
 ---
 
@@ -76,12 +76,14 @@ Complete, runnable companion/VTuber applications — pick one of these if you wa
 - **[amica](https://github.com/semperai/amica)** ★1.6k — Open-source interface for interactive 3D-character communication with voice synthesis/recognition; simpler and more embeddable than the above.
 - **[Soul of Waifu](https://github.com/jofizcd/Soul-of-Waifu)** ★1.5k — Windows desktop app, Live2D/VRM avatars, voice chat, local GGUF model support, plus a full tabletop-RPG mode.
 - **[my-neuro](https://github.com/morettt/my-neuro)** ★1.5k — Another personal Neuro-sama-style recreation, actively iterated.
-- **[ChatdollKit](https://github.com/uezo/ChatdollKit)** ★1.3k / **[AIAvatarKit](https://github.com/uezo/aiavatarkit)** ★704 — Unity-based SDKs (same author) for turning a 3D model into a conversational agent with voice + facial coordination; good if you want a Unity pipeline rather than web/Electron.
+- **[ChatdollKit](https://github.com/uezo/ChatdollKit)** ★1.3k — Unity SDK for turning a 3D model into a conversational avatar with speech, facial expressions, and animations.
 - **[aituber-kit](https://github.com/tegnike/aituber-kit)** ★1.1k — Next.js/TypeScript toolkit for VRM + Live2D + Motion-PNG AI characters with YouTube Live chat ingestion built in; a good "closest stack match" if you're already in the JS/web ecosystem, and usable as a standalone web chat frontend.
 - **[ardha27/AI-Waifu-Vtuber](https://github.com/ardha27/AI-Waifu-Vtuber)** ★1.1k — AI streamer stack targeting YouTube/Twitch specifically.
 - **[OpenAmika](https://github.com/zeekk0/OpenAmika)** ★847 — MekaHime's self-hosted companion with a Live2D avatar, real-time voice chat, long-term memory, and a choice of hosted models via OpenRouter or local models via Ollama. The documented Windows setup uses an NVIDIA GPU, and Amika's avatar and voice are separate downloads with their own license terms.
 - **[z-waif](https://github.com/SugarcaneDefender/z-waif)** ★609 — "Fully local program to make your own AI waifu." Ties together Oobabooga + RVC + Whisper + VTube Studio + Discord + Minecraft + a custom RAG memory. Explicitly framed as giving you the tools rather than a polished package — see [SugarcaneDefender](#creators--showcases) below for the accompanying tutorials.
+- **[XiaokeAI](https://github.com/liupig/xiaokeai)** ★570 — Transparent 3D desktop companion for Windows with VRM, MMD, and GLB avatars, speech and lip-sync, and local memory. The source is Apache-2.0, and bundled third-party assets have their own licenses.
 - **[AIwaifu (HRNPH)](https://github.com/HRNPH/AIwaifu)** ★518 — Fine-tunable, open-source AI waifu platform explicitly inspired by Neuro-sama.
+- **[CapriCore](https://github.com/CapriChooms/CapriCore)** ★471 — Desktop companion with local or hosted language models, optional voice, long-term memory, and permission controls for desktop tools. It documents Windows, Linux x86-64, and Apple Silicon builds, with some integrations specific to Windows. The code is GPL-3.0-only, and character artwork and optional packs have separate terms.
 - Smaller or less active entries in the same genre, worth a look depending on your preferred LLM backend or platform: **[riko_project](https://github.com/rayenfeng/riko_project)** ★1.2k, **[nekro-agent](https://github.com/KroMiose/nekro-agent)** ★1.2k, **[vixevia](https://github.com/IRedDragonICY/vixevia)** ★63, **[Paraworks/BangDreamAi](https://github.com/Paraworks/BangDreamAi)** ★58, **[projectBEA](https://github.com/emqnuele/projectBEA)** ★29.
 
 <sub>[↑ back to top](#table-of-contents)</sub>
@@ -102,6 +104,7 @@ General-purpose agent frameworks that aren't companion-specific but are commonly
 - **[OpenAI Agents SDK](https://github.com/openai/openai-agents-python)** ★31k and **[Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python)** ★8.5k — first-party agent-building SDKs from the two largest hosted-model providers; good defaults if you're fine depending on a hosted API rather than local inference.
 - **[Pipecat](https://github.com/pipecat-ai/pipecat)** ★17k and **[LiveKit Agents](https://github.com/livekit/agents)** ★15k — real-time voice-agent pipeline frameworks (STT → LLM → TTS orchestration with interruption handling); directly relevant to the voice-loop half of any companion.
 - **[Mastra](https://github.com/mastra-ai/mastra)** ★29k, **[Pydantic AI](https://github.com/pydantic/pydantic-ai)** ★21k, **[Strands Agents](https://github.com/strands-agents/harness-sdk)** ★9.2k (AWS) — newer, more typed/structured alternatives to the above; worth watching if you want strong schema guarantees around tool calls.
+- **[AIAvatarKit](https://github.com/uezo/aiavatarkit)** ★711 — Python framework for conversational avatars that combines real-time speech, LLM responses, and controls for expressions and animations. Includes a browser client and a WebSocket API for custom frontends.
 
 <sub>[↑ back to top](#table-of-contents)</sub>
 
@@ -117,6 +120,7 @@ The hardest unsolved problem in this space — giving a companion continuity acr
 - **[Microsoft GraphRAG](https://github.com/microsoft/graphrag)** ★37k — graph-structured retrieval-augmented generation; a heavier-weight alternative to flat vector RAG for companions with large amounts of lore/history to draw on.
 - **Vector stores:** [Qdrant](https://github.com/qdrant/qdrant) ★36k, [Chroma](https://github.com/chroma-core/chroma) ★30k, [pgvector](https://github.com/pgvector/pgvector) ★24k, [Weaviate](https://github.com/weaviate/weaviate) ★17k — the underlying retrieval layer most of the above (or a DIY memory system) sits on top of.
 - Related benchmarks worth knowing about when evaluating any of these: **[LongMemEval](https://github.com/xiaowu0162/LongMemEval)** ([arXiv:2410.10813](https://arxiv.org/abs/2410.10813)), **[LoCoMo](https://github.com/snap-research/locomo)**.
+- **[PersonaMem](https://github.com/bowen-upenn/PersonaMem)** ★212 — benchmark for tracking changes in a user's preferences across sessions and applying their current preferences to new requests. [Paper](https://arxiv.org/abs/2504.14225).
 
 <sub>[↑ back to top](#table-of-contents)</sub>
 
@@ -124,12 +128,13 @@ The hardest unsolved problem in this space — giving a companion continuity acr
 
 ## Local LLM Inference & Serving
 
-- **[llama.cpp](https://github.com/ggml-org/llama.cpp)** ★134k — the substrate almost everything else in this section is built on; C/C++ LLM inference, runs anywhere from a phone to a server.
+- **[llama.cpp](https://github.com/ggml-org/llama.cpp)** ★134k — C/C++ inference engine for running GGUF models on hardware from phones to servers. It provides a local API server and forms the basis of tools such as KoboldCpp.
 - **[Ollama](https://github.com/ollama/ollama)** ★187k — the easiest on-ramp to running local models; most companion projects' "point it at a local model" instructions assume this.
 - **[vLLM](https://github.com/vllm-project/vllm)** ★97k and **[SGLang](https://github.com/sgl-project/sglang)** ★39k — high-throughput serving engines, relevant once you're running a companion for more than one user or need low-latency batched inference.
 - **[LiteLLM](https://github.com/BerriAI/litellm)** ★63k — a unified API/router across local and hosted LLM providers; the layer that lets a companion swap backends (LM Studio ↔ Ollama ↔ OpenRouter ↔ a hosted API) without touching application code.
 - **[oobabooga/textgen](https://github.com/oobabooga/textgen)** ★48k (formerly text-generation-webui) — the long-standing general-purpose local LLM web UI; still the backend of choice for several projects above (z-waif included).
 - **[LM Studio](https://lmstudio.ai)** — the most popular local-model GUI/OpenAI-compatible server for non-CLI users.
+- **[KoboldCpp](https://github.com/LostRuins/koboldcpp)** ★13k — Portable GGUF inference server with the bundled KoboldAI Lite interface. It imports Tavern cards and supports world info and persistent story saves, so you can run and use a roleplay model from the same package.
 - **[MLX](https://github.com/ml-explore/mlx)** ★29k / **[mlx-lm](https://github.com/ml-explore/mlx-lm)** (Apple Silicon) and **[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)** ★15k (NVIDIA) — hardware-specific inference runtimes worth knowing if you're optimizing for a specific machine.
 
 <sub>[↑ back to top](#table-of-contents)</sub>
@@ -145,7 +150,7 @@ Base models with strong open weights, plus the community fine-tunes that specifi
 - **Uncensored ("abliterated") bases:** **[Heretic](https://github.com/p-e-w/heretic)** ★43k — fully automatic refusal removal: it finds and ablates the model's refusal direction, tuning the ablation to cut refusals while staying as close as possible to the original model, so a base can play characters without breaking into safety boilerplate. Many uncensored companion bases on Hugging Face are "heretic" builds of recent Qwen/Gemma releases. The tool itself is AGPL-3.0; the models it produces keep their base model's license. **[huihui-ai](https://huggingface.co/huihui-ai)** publishes abliterated versions of most major releases.
 - **[NousResearch Hermes](https://huggingface.co/NousResearch)** line — strong general instruction-following fine-tunes frequently reused as a roleplay base.
 - **Quantized (GGUF) builds** of almost all of the above are published by **[bartowski](https://huggingface.co/bartowski)** and **[mradermacher](https://huggingface.co/mradermacher)** — usually the fastest way to run a new release in llama.cpp/Ollama/LM Studio.
-- **Historical favorites** you'll still see in older guides: [MythoMax-L2-13B](https://huggingface.co/Gryphe/MythoMax-L2-13b), [Fimbulvetr-11B-v2](https://huggingface.co/Sao10K/Fimbulvetr-11B-v2), [Psyfighter2](https://huggingface.co/KoboldAI/LLaMA2-13B-Psyfighter2), [Chronos-Hermes-13B](https://huggingface.co/Austism/chronos-hermes-13b-v2) — 2023–24-era Llama-2/Solar fine-tunes, now outclassed by the families above.
+- **Historical favorites** you'll still see in older guides: [MythoMax-L2-13B](https://huggingface.co/Gryphe/MythoMax-L2-13b), [Fimbulvetr-11B-v2](https://huggingface.co/Sao10K/Fimbulvetr-11B-v2), [Psyfighter2 (GGUF)](https://huggingface.co/KoboldAI/LLaMA2-13B-Psyfighter2-GGUF), [Chronos-Hermes-13B](https://huggingface.co/Austism/chronos-hermes-13b-v2) — 2023–24-era Llama-2/Solar fine-tunes, now outclassed by the families above.
 - For what's good *this month*, check the current roleplay-model megathread on [r/LocalLLaMA](https://reddit.com/r/LocalLLaMA) or [r/SillyTavernAI](https://reddit.com/r/SillyTavernAI).
 
 <sub>[↑ back to top](#table-of-contents)</sub>
@@ -155,13 +160,14 @@ Base models with strong open weights, plus the community fine-tunes that specifi
 ## Voice: Text-to-Speech
 
 - **[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)** ★65k — few-shot voice cloning with strong quality-per-sample-of-reference-audio; a popular choice specifically for cloning an anime/VTuber-style voice.
-- **[Coqui TTS / XTTS-v2](https://github.com/coqui-ai/TTS)** ★46k — the most widely adopted open TTS toolkit; XTTS-v2 specifically is a common default for fast voice cloning from a short sample. The original repo has been unmaintained since Coqui (the company) shut down in early 2024 — use the community-maintained **[idiap/coqui-ai-TTS](https://github.com/idiap/coqui-ai-TTS)** ★2.4k fork for current Python/PyTorch support.
-- **[Fish Speech](https://github.com/fishaudio/fish-speech)** ★34k — multilingual zero-shot TTS/voice cloning with strong expressiveness; one of the most popular newer open TTS projects.
+- **[Coqui TTS / XTTS-v2](https://github.com/coqui-ai/TTS)** ★46k — TTS toolkit with short-sample voice cloning via XTTS-v2. Use the maintained **[idiap/coqui-ai-TTS](https://github.com/idiap/coqui-ai-TTS)** ★2.4k fork for current Python and PyTorch support. The toolkit uses MPL-2.0. The [XTTS-v2 model license](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt) limits the weights and their outputs to noncommercial use.
+- **[Fish Speech](https://github.com/fishaudio/fish-speech)** ★34k — Multilingual zero-shot TTS and voice cloning. The repository uses the [Fish Audio Community License](https://github.com/fishaudio/fish-speech/blob/main/LICENSE). The [S2 Pro weights](https://huggingface.co/fishaudio/s2-pro) use the separate Fish Audio Research License.
 - **[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)** ([repo](https://github.com/hexgrad/kokoro) ★10k) — small (82M param), fast, Apache-2.0 TTS model; a common default for local-first, CPU-friendly companion voices (used by YuriOS, among others).
 - **[Resemble Chatterbox](https://github.com/resemble-ai/chatterbox)** ★28k — open TTS with zero-shot cloning and an emotion-exaggeration control, useful for giving a character a recognizable emotional range.
 - **[IndexTTS](https://github.com/index-tts/index-tts)** ★25k — controllable zero-shot TTS with fine-grained duration and emotion control.
 - **[CosyVoice](https://github.com/QwenAudio/CosyVoice)** ★24k — multilingual voice generation with full inference/training/deployment tooling.
-- **[F5-TTS](https://github.com/SWivid/F5-TTS)** ★16k — flow-matching zero-shot TTS; fast and natural-sounding cloning from a short reference clip.
+- **[F5-TTS](https://github.com/SWivid/F5-TTS)** ★16k — Flow-matching zero-shot TTS that clones a voice from a short reference clip. The code is MIT-licensed and the pretrained weights are CC BY-NC.
+- **[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)** ★15k — Streaming multilingual TTS with voice design and cloning. The [1.7B Base checkpoint](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) is Apache-2.0.
 - **[Sesame CSM](https://github.com/SesameAILabs/csm)** ★15k ([weights](https://huggingface.co/sesame/csm-1b)) — a conversational speech model that conditions on dialogue context, so prosody follows the flow of the conversation rather than each line in isolation.
 - **[RVC (Retrieval-based Voice Conversion)](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI)** ★39k — real-time-capable voice conversion; "train a good VC model with ≤10 min of data." Frequently paired with a separate TTS engine as a voice-conversion pass.
 - **Older but still used:** [Bark](https://github.com/suno-ai/bark) ★39k (expressive — laughs, sighs, tone — but heavy and hard to control), [OpenVoice](https://github.com/myshell-ai/OpenVoice) ★38k, [MeloTTS](https://github.com/myshell-ai/MeloTTS) ★7.7k, [StyleTTS2](https://github.com/yl4579/StyleTTS2) ★6.4k, [Orpheus](https://huggingface.co/canopylabs/orpheus-3b-0.1-ft). Bark, MeloTTS and StyleTTS2 haven't been updated since 2024.
@@ -173,10 +179,12 @@ Base models with strong open weights, plus the community fine-tunes that specifi
 ## Voice: Speech-to-Text & Turn-Taking
 
 - **[Whisper](https://github.com/openai/whisper)** ★113k / **[faster-whisper](https://github.com/SYSTRAN/faster-whisper)** ★27k — the default open STT stack; faster-whisper (CTranslate2-backed) is what most real-time companion projects actually deploy for latency reasons.
-- **[Silero VAD](https://github.com/snakers4/silero-vad)** ★11k — the standard lightweight voice-activity-detector for deciding when the user has actually stopped talking; load-bearing for any "hands-free" voice loop.
+- **[whisper.cpp](https://github.com/ggml-org/whisper.cpp)** ★56k — C/C++ Whisper implementation with quantized models for local transcription on CPUs and edge devices.
+- **[Silero VAD](https://github.com/snakers4/silero-vad)** ★11k — lightweight speech activity detector for identifying speech and pauses in microphone audio. A turn detector can use that signal to help decide when to reply.
 - **[RealtimeSTT](https://github.com/KoljaB/RealtimeSTT)** ★10k / **[RealtimeTTS](https://github.com/KoljaB/RealtimeTTS)** ★4.1k (same author) — streaming wrappers with built-in VAD and wake-word support that specifically target low first-byte latency for conversational use.
 - **[Moshi](https://github.com/kyutai-labs/moshi)** ★11k (Kyutai) — a full-duplex speech-text model that listens and speaks at the same time, so it can handle interruptions and backchannels without a separate turn-taking layer. Kyutai's **[Unmute](https://github.com/kyutai-labs/unmute)** ★1.5k applies their streaming STT/TTS around any text LLM instead.
 - NVIDIA **[Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)** / **[Canary](https://huggingface.co/nvidia/canary-1b-flash)** — very fast open STT models worth benchmarking against faster-whisper if latency is your bottleneck.
+- **[Smart Turn](https://github.com/pipecat-ai/smart-turn)** ★1.7k — Audio-based turn detection from the Pipecat team. It estimates whether the speaker has finished, including when a pause occurs mid-sentence.
 
 <sub>[↑ back to top](#table-of-contents)</sub>
 
@@ -184,11 +192,13 @@ Base models with strong open weights, plus the community fine-tunes that specifi
 
 ## Embodiment: Avatars, VTubing & Motion
 
-- **[VTube Studio](https://store.steampowered.com/app/1325860/VTube_Studio/)** + its **[public API](https://github.com/DenchiSoft/VTubeStudio)** ★1.3k — the dominant Live2D tracking/animation app; nearly every project above that has a 2D face drives it through this API (see [VTubeStudioJS](https://github.com/Hawkbat/VTubeStudioJS) and the [VTube Studio MCP server](https://github.com/hkopenai/vtube-studio-plugin-mcp-server) for programmatic control).
+- **[VTube Studio](https://store.steampowered.com/app/1325860/VTube_Studio/)** + its **[public API](https://github.com/DenchiSoft/VTubeStudio)** ★1.3k — Live2D tracking and animation app used by projects such as z-waif. [VTubeStudioJS](https://github.com/Hawkbat/VTubeStudioJS) and the [VTube Studio MCP server](https://github.com/hkopenai/vtube-studio-plugin-mcp-server) provide programmatic control. AIRI, Open-LLM-VTuber, and OpenAmika render Live2D in their own frontends.
 - **[VMC Protocol](https://protocol.vmc.info/)** ([sh-akira/VirtualMotionCapture](https://github.com/sh-akira/VirtualMotionCapture) ★828) — MIT-licensed OSC-over-UDP protocol for streaming avatar motion between apps; the closest thing this space has to a universal wire format. Senders include VSeeFace/Waidayo/MocapForAll; receivers include Warudo/VNyan/EVMC4U/three-vrm.
 - **[three-vrm](https://github.com/pixiv/three-vrm)** ★2.3k + **[VRM specification](https://github.com/vrm-c/vrm-specification)** — the standard 3D humanoid avatar format for web/three.js-based companions, plus its Unity counterpart **[UniVRM](https://github.com/vrm-c/UniVRM)** ★3.4k.
 - **[VRoid Studio](https://vroid.com/en/studio)** / **[VRoid Hub](https://hub.vroid.com)** — the easiest free tool for making (and sharing) your own VRM avatar without 3D modeling skills.
-- **[Live2D Cubism](https://www.live2d.com/en/)** (Editor + SDK) — the de facto standard 2D "paper puppet" animation format for VTuber-style faces. Proprietary: the Editor has a free tier and a paid Pro license, and the SDK is free for individuals and small businesses, with a paid license above a revenue threshold.
+- **[Live2D Cubism](https://www.live2d.com/en/)** (Editor + SDK) — widely used proprietary tooling for rigging and animating 2D avatars. The Editor has free and Pro tiers, and the SDK is free to download for development. Publication follows [Live2D's release terms](https://www.live2d.com/en/sdk/license/), which list specific AI/chatbot plans and exclude expandable applications from the individual and small-business exemption.
+- **[Inochi2D](https://github.com/Inochi2D/inochi2d)** ★1.9k — Open-source 2D puppet rigging and rendering SDK with a companion editor, [Inochi Creator](https://github.com/Inochi2D/inochi-creator).
+- **[TalkingHead](https://github.com/met4citizen/TalkingHead)** ★1.7k — JavaScript library for driving real-time lip-sync and animation on full-body rigged 3D avatars in the browser.
 - **[Warudo](https://warudo.app)**, **[VNyan](https://suvidriel.itch.io/vnyan)**, **[VSeeFace](https://www.vseeface.icu)** — VRM/3D avatar rigs and streaming tools, each supporting VMC-protocol input from a companion backend.
 - **[CharacterStudio](https://github.com/M3-org/CharacterStudio)** ★379 — open-source VRM avatar creation/customization tool.
 - **[vrm-samples](https://github.com/madjin/vrm-samples)** ★97 — a collection of openly-licensed VRM avatar models to start from instead of commissioning one (not updated since 2022, but the models still work).
@@ -210,7 +220,7 @@ Useful for character art, expression sheets, promotional material, or dynamicall
 - **[InvokeAI](https://github.com/invoke-ai/InvokeAI)** ★29k — polished, canvas-centric creative UI; a good middle ground between A1111-style simplicity and ComfyUI's power.
 - **[SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI)** ★4.8k — a friendlier front end that runs ComfyUI as its backend, so you can drop into the node graph when you need to.
 - **[Fooocus](https://github.com/lllyasviel/Fooocus)** ★54k — "focus on prompting," a much simpler SDXL UI; now in limited long-term support (bug fixes only), so fine to use but don't expect new model support.
-- **Model families:** SDXL, Flux, and SD3 (open-weight, compatible with all the UIs above).
+- **Image checkpoints** — [SDXL 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0), [FLUX.1 Schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell), and [Stable Diffusion 3 Medium](https://huggingface.co/stabilityai/stable-diffusion-3-medium). ComfyUI supports all three, including a [FLUX.1 workflow](https://docs.comfy.org/tutorials/flux/flux-1-text-to-image). Fooocus focuses on SDXL. Check the selected UI's backend support and the checkpoint's license before building around it.
 - **Anime-style checkpoints:** **[Illustrious XL](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0)**, **[NoobAI-XL](https://huggingface.co/Laxhar/noobai-XL-1.1)**, **[Pony Diffusion V6 XL](https://civitai.com/models/257749/pony-diffusion-v6-xl)**, and **[Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0)** — the SDXL-based anime lineages that most current character LoRAs target. The older SD1.5-era anime models largely descend from the leaked NovelAI checkpoint (see [Adjacent Reading](#adjacent-reading-not-strictly-open-source)).
 - **[Civitai](https://civitai.com)** — the primary source and community hub for downloading all of the above: base models, character/style LoRAs, embeddings, and ControlNet/VAE add-ons.
 - **Video generation:** **[Wan 2.2](https://github.com/Wan-Video/Wan2.2)** ★19k (Alibaba), **[HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo)** ★13k (Tencent), and **[LTX-Video](https://github.com/Lightricks/LTX-Video)** ★11k / **[LTX-2](https://github.com/Lightricks/LTX-2)** ★10k (Lightricks; LTX-2 generates synchronized audio and video) — open-weight text/image-to-video models for animated character clips, mostly run through ComfyUI.
@@ -239,7 +249,7 @@ Sites for browsing and downloading ready-made character cards (PNG/JSON, V2/V3 s
 - **[RisuRealm](https://realm.risuai.net)** — the card-sharing hub for RisuAI; supports V2, V3, and CHARX card downloads alongside lorebooks and presets.
 - **[Pygmalion.chat](https://pygmalion.chat)** — PygmalionAI's own card library; cards are explicitly designed to import/export without lock-in.
 - **[Datacat](https://datacat.run/characters/recent)** — a tag-browsable index of public character cards.
-- **[JanitorAI](https://janitorai.com)** — a huge closed roleplay platform with an enormous card catalog; it has no native export button, so pulling a SillyTavern-compatible PNG requires a third-party tool like [jai-card-extractor](https://github.com/erpocalypse/jai-card-extractor) or a similar userscript/extension.
+- **[JanitorAI](https://janitorai.com)** — closed roleplay platform with a large character catalog. The third-party [jai-card-extractor](https://github.com/erpocalypse/jai-card-extractor) exports SillyTavern-compatible character JSON and can export the lorebook as a separate JSON file.
 
 <sub>[↑ back to top](#table-of-contents)</sub>
 
@@ -248,7 +258,9 @@ Sites for browsing and downloading ready-made character cards (PNG/JSON, V2/V3 s
 ## Frontends & Chat Clients
 
 - **[SillyTavern](https://github.com/SillyTavern/SillyTavern)** ★36k — the dominant self-hosted LLM roleplay frontend. Not a "waifu app" per se, but most character-card/lorebook-based companions in this list are built on top of it or compatible with it (see [Character Formats](#character-formats--persona-standards)). Large extension ecosystem — see [SillyTavern-CharacterLibrary](https://github.com/Sillyanonymous/SillyTavern-CharacterLibrary) as one example.
-- **[Open WebUI](https://github.com/open-webui/open-webui)** ★158k — general-purpose self-hosted LLM chat UI; less roleplay-specialized than SillyTavern but a clean base if you're building your own layer on top.
+- **[Open WebUI](https://github.com/open-webui/open-webui)** ★158k — General-purpose self-hosted LLM chat UI that can serve as a base for custom applications. Its [license guide](https://docs.openwebui.com/license/) generally requires preserving Open WebUI branding above 50 users per rolling 30-day period unless a separate license applies.
+- **[RisuAI](https://github.com/kwaroran/Risuai)** ★1.9k — Cross-platform roleplay client with character cards, lorebooks, and multiple LLM backends. It supports the V3 character-card format and its CHARX archives for carrying assets with a card.
+- **[Agnai](https://github.com/agnaistic/agnai)** ★798 — Self-hostable roleplay frontend with multi-user and multi-character chats, memory books, and support for multiple model backends.
 - Several [Full-Stack projects](#full-stack-ai-companion--ai-vtuber-projects) — notably aituber-kit and amica — also work as standalone web chat frontends.
 
 <sub>[↑ back to top](#table-of-contents)</sub>
@@ -266,13 +278,13 @@ If prompting and RAG aren't getting your companion's voice consistent enough, th
 - **[Magpie](https://github.com/magpie-align/magpie)** ★902 — a method for generating high-quality instruction data directly from an aligned model, no seed prompts needed.
 - **Roleplay datasets on Hugging Face:**
   - **[CoSER](https://huggingface.co/datasets/Neph0s/CoSER)** (MIT; [paper](https://arxiv.org/abs/2502.09082), [code](https://github.com/Neph0s/CoSER)) — in-character dialogue from 771 novels, with each character's inner thoughts alongside what they say; the strongest open corpus for teaching a model to stay in character, and it also ships a role-play evaluation.
-  - **[PygmalionAI/PIPPA](https://huggingface.co/datasets/PygmalionAI/PIPPA)** — a large corpus of real user roleplay chats with 2023-era Character.AI bots. Filter before training on it: a substantial share of conversations involve characters who are, or may be, minors, and many replies show Character.AI's repetition loops.
+  - **[PygmalionAI/PIPPA](https://huggingface.co/datasets/PygmalionAI/PIPPA)** — Partially synthetic, community-contributed conversation and roleplay data. The public release includes logs whose submitters consented to redistribution, and the maintainers made efforts to redact personal information. [Dataset documentation](https://huggingface.co/datasets/PygmalionAI/PIPPA/blob/main/README.md?code=true).
   - **[lemonilia/LimaRP](https://huggingface.co/datasets/lemonilia/LimaRP)** — a small, hand-curated set of human-written roleplay; not updated since 2024.
 - **Tool-use datasets** (for keeping a companion's "hands" working through a fine-tune):
   - **[ToolACE](https://huggingface.co/datasets/Team-ACE/ToolACE)** (Apache-2.0; [paper](https://arxiv.org/abs/2409.00920)) — synthetic function-calling dialogues across thousands of APIs.
   - **[When2Call](https://huggingface.co/datasets/nvidia/When2Call)** (NVIDIA, CC-BY-4.0) — teaches when *not* to call a tool: asking a follow-up question for a missing argument, or saying no available tool can do it.
   - **[hermes-function-calling-v1](https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1)** (Nous Research, Apache-2.0) — the function-calling and structured-output data Hermes 2 Pro was trained on.
-- **Evaluating roleplay:** **[MiniMax role-play-bench](https://huggingface.co/datasets/MiniMaxAI/role-play-bench)** (Apache-2.0) — multi-turn role-play seed dialogues scored on several dimensions; useful for comparing your own fine-tunes against each other, alongside CoSER's evaluation above.
+- **Evaluating roleplay** — **[MiniMax role-play-bench](https://huggingface.co/datasets/MiniMaxAI/role-play-bench)** (Apache-2.0) provides multi-turn roleplay dialogues for comparing fine-tunes. **[InCharacter](https://arxiv.org/abs/2310.17976)** uses structured interviews to test how faithfully a roleplaying agent portrays a character's personality. CoSER also includes its own roleplay evaluation.
 - **[mlabonne/llm-datasets](https://github.com/mlabonne/llm-datasets)** ★4.8k and **[awesome-instruction-datasets](https://github.com/jianzhnie/awesome-instruction-datasets)** ★753 — curated indexes of instruction/fine-tuning datasets more broadly.
 - **[Lorebooks as active scenario/character guidance](https://huggingface.co/sphiratrioth666/Lorebooks_as_ACTIVE_scenario_and_character_guidance_tool)** — a widely-referenced practical guide to using SillyTavern-style lorebooks as a cheaper alternative to fine-tuning.
 
@@ -284,6 +296,8 @@ If prompting and RAG aren't getting your companion's voice consistent enough, th
 
 - **[Anthropic — "Building Effective Agents"](https://www.anthropic.com/research/building-effective-agents)** and **["Introducing MCP"](https://www.anthropic.com/news/model-context-protocol)** — the most-cited practical framing for agent architecture generally.
 - **MemGPT** — Packer et al., [arXiv:2310.08560](https://arxiv.org/abs/2310.08560) — foundational memory-management paper (became Letta).
+- **[Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)** — Park et al. use memory retrieval, reflection, and planning to give agents continuity and initiative in a simulated social world.
+- **[How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use](https://arxiv.org/abs/2503.17473)** — Longitudinal randomized study of how voice and conversation style relate to loneliness, emotional dependence, problematic use, and social interaction.
 - **"Lost in the Middle"** — Liu et al., 2023, [arXiv:2307.03172](https://arxiv.org/abs/2307.03172) — why naively stuffing context windows degrades recall; motivates most memory-retrieval design in this space.
 - **ReAct** — Yao et al., 2023, [arXiv:2210.03629](https://arxiv.org/abs/2210.03629) — the reasoning+acting pattern nearly all tool-using agents implement in some form.
 - **"Eliza: A Web3-friendly AI Agent Operating System"** — [arXiv:2501.06781](https://arxiv.org/abs/2501.06781) — the ElizaOS paper.
@@ -315,6 +329,7 @@ If prompting and RAG aren't getting your companion's voice consistent enough, th
 Not open source, but essential context — this is the "why" behind most of the projects above, plus the people documenting how to build them.
 
 - **[Neuro-sama](https://www.youtube.com/@Neurosama)** (created and operated by **Vedal**, [@vedal987](https://www.youtube.com/user/Vedal987)) — the AI VTuber that essentially created this genre: an LLM-driven virtual streamer that plays games (osu!, Minecraft, Pokémon), sings, and banters live with chat, live since December 2022. Fully closed/proprietary, but the reference point nearly every project above (AIRI, kimjammer/Neuro, my-neuro, AIwaifu) explicitly cites as what they're trying to recreate in the open. Essential viewing for what the finished product looks like at the top of the field.
+- **[VedalAI Neuro SDK](https://github.com/VedalAI/neuro-sdk)** ★925 — MIT-licensed game integration API with Unity and Godot examples and a test bot named Randy. The API lets games expose their current state and available actions to a companion.
 - **[SugarcaneDefender](https://www.youtube.com/@SugarcaneDefender)** — creator of [z-waif](https://github.com/SugarcaneDefender/z-waif); build/install/tutorial videos for assembling a fully local AI waifu (Oobabooga + RVC + Whisper + VTube Studio). One of the few channels documenting the DIY local-companion build process end to end rather than reviewing closed apps.
 - **[AIRI project DevLogs](https://airi.moeru.ai/docs/en/blog/)** — the closest thing to a running build-log for the most important open project in this space.
 - *For current build-along videos, search YouTube for "AI VTuber tutorial," "Open-LLM-VTuber setup," or "local AI waifu Live2D" — this corner of YouTube turns over quickly, so a live search usually beats a static link list.*
@@ -340,6 +355,7 @@ The cultural DNA this whole field is downstream of, for when you want to think a
 
 **Anime & Manga**
 - *Chobits* (CLAMP) — the foundational "persocom" text for this entire genre; still the most direct fictional analogue to a physically-embodied personal AI companion.
+- *My Wife Has No Emotion* (Jiro Sugiura) — A man buys a housekeeping robot and comes to see her as his partner. The manga and its 2024 anime adaptation explore what affection looks like in a relationship that begins with a practical purpose. [Anime](https://www.crunchyroll.com/series/G79H23ZWX/my-wife-has-no-emotion).
 - *Time of Eve* (Yasuhiro Yoshiura) — android companions and the ethics of treating them as people; probably the single best short work to watch before designing a companion's personality.
 - *Ghost in the Shell* (Masamune Shirow / Mamoru Oshii) — foundational for thinking about mind/memory/identity as software, directly upstream of how this list's "memory" section frames things.
 - *Plastic Memories* — mortality and memory in android companions; emotionally brutal, relevant to anyone building "the companion remembers you" features.
@@ -350,6 +366,7 @@ The cultural DNA this whole field is downstream of, for when you want to think a
 
 **Film & TV**
 - *Her* (2013) — the reference point everyone in this space eventually gets compared to; a genuinely good design document disguised as a movie.
+- *I'm Your Man* (2021, dir. Maria Schrader) — A researcher spends three weeks living with a humanoid robot designed to be her ideal partner. The film explores how a companion optimized around someone's preferences can still misunderstand what they want. [Film](https://www.palacefilms.com.au/im-your-man).
 - *Ex Machina* (2014) — the counterpoint to *Her*; agency, deception, and what it means for a companion to have its own goals.
 - *Klara and the Sun* (2026, dir. Taika Waititi; based on the Kazuo Ishiguro novel below) — an android companion story about devotion and the limits of care.
 - *Westworld* (HBO) — long-run exploration of embodied AI, memory-editing, and autonomy at a much larger scale.
