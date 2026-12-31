@@ -24,17 +24,23 @@ body:
       options:
         - Full-Stack AI Companion / AI VTuber Projects
         - Agentic AI Frameworks
+        - Autonomy & Proactivity
+        - Agent Security
         - Memory & Long-Term Context
         - Local LLM Inference & Serving
         - Open / Roleplay-Tuned Language Models
+        - Abliteration & Refusal Reduction
         - "Voice: Text-to-Speech"
         - "Voice: Speech-to-Text & Turn-Taking"
         - "Embodiment: Avatars, VTubing & Motion"
+        - Physical Devices & Robots
         - Image & Video Generation
         - Character Formats & Persona Standards
         - Character Card Explorers & Repositories
         - Frontends & Chat Clients
         - Fine-Tuning, Datasets & Synthetic Data
+        - Evaluating Companions
+        - Laws & Regulations
         - Papers, Guides & Reading
         - Communities & Websites
         - Creators & Showcases

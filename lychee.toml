@@ -15,4 +15,11 @@ exclude = [
   '^https://discord\.gg/',
   '^https://store\.steampowered\.com/',
   '^https://janitorai\.com',
+  # Government sites linked from Laws & Regulations. Check these by hand.
+  '^https://legislature\.idaho\.gov/',
+  '^https://nebraskalegislature\.gov/',
+  '^https://olis\.oregonlegislature\.gov/',
+  '^https://webserver\.rilegislature\.gov/',
+  '^https://www\.esafety\.gov\.au/',
+  '^https://www\.planalto\.gov\.br/',
 ]
